@@ -63,6 +63,12 @@
 
 .EXAMPLE
     .\Win11-DeepDebloat.ps1 -Restore
+
+.NOTES
+    Get the file with the Download button, not with copy and paste: some copy buttons and text boxes cut
+    text at 100000 characters. A cut file fails with "The string is missing the terminator" or
+    "Missing closing '}'" before anything runs. A complete file ends with the line  # END OF SCRIPT
+    Win11-DeepDebloat.Compact.ps1 is the same code without comments, small enough to be pasted.
 #>
 
 [CmdletBinding()]
@@ -2242,14 +2248,4 @@ if ($edgePolicies) {
         Set-RegistryValue $edgePolicy $name 0
     }
     Set-RegistryValue $edgePolicy 'SyncDisabled' 1
-    Set-RegistryValue $edgePolicy 'ConfigureDoNotTrack' 1
-    Set-RegistryValue $edgePolicy 'NetworkPredictionOptions' 2
-}
-
-if ($officePolicies) {
-    $officeCommon = 'Software\Policies\Microsoft\office\16.0\common'
-    foreach ($name in 'DisconnectedState', 'UserContentDisabled', 'DownloadContentDisabled',
-                      'ControllerConnectedServicesEnabled') {
-        Add-UserValue "$officeCommon\privacy" $name 2
-    }
-    Add-UserValue 'Softw
+    Set-RegistryValue $edgePolicy 'ConfigureDoNotTr
